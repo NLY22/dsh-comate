@@ -1,0 +1,31 @@
+# 依赖与构建产物
+node_modules/
+pnpm-lock.yaml.orig
+*.tgz
+
+# 运行时缓存
+.dsh/
+
+# 本地凭据 —— 绝不入库
+comate.json
+*.sid
+.env
+.env.local
+
+# 调试与诊断
+*.log
+_archive/
+test/*.local.mjs
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 临时文件
+*.bak
+*.bak-*
+*.tmp
+*.orig

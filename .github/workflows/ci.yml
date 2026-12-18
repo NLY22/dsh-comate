@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['22', '24']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: 语法检查
+        run: npm run check
+
+      - name: 回归测试（无需凭据）
+        run: npm test
+
+      - name: 校验裸导入
+        shell: bash
+        run: |
+          # 插件挂在 profile 外，不能依赖任何 @deepseek-ai/* 裸导入
+          if grep -rn "from '@deepseek-ai/" lib/ ; then
+            echo "::error::lib/ 不应导入 @deepseek-ai/* 裸模块"
+            exit 1
+          fi
+
+      - name: 校验无硬编码租户号
+        shell: bash
+        run: |
+          # lib/ 里不应出现具体的 companyId 字面量（注释示例除外）
+          if grep -rnE "[0-9]{9}" lib/*.mjs | grep -v "^\S*:\s*\*" ; then
+            echo "::warning::发现疑似硬编码租户号，请确认是否应改为动态解析"
+          fi

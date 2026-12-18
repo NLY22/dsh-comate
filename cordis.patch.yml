@@ -1,0 +1,7 @@
+# Register the WPS Comate provider without changing the profile's current
+# default model. The plugin decrypts wps_sid from the local WPS Comate login
+# (~/.wpscomate/agent/auth/user_auth.json) via Windows DPAPI at request time,
+# so no credential is ever written into this file.
+- insert:
+    - id: llm-comate
+      name: dsh-comate
