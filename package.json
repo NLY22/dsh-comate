@@ -14,6 +14,7 @@
     "video-generation"
   ],
   "homepage": "https://github.com/NLY22/dsh-comate#readme",
+  "icon": "assets/icon.svg",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/NLY22/dsh-comate.git"
@@ -38,6 +39,7 @@
   },
   "files": [
     "lib",
+    "assets",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" role="img" aria-label="WPS Comate">
+  <title>WPS Comate</title>
+
+  <!--
+    设计说明
+    ─────────────────────────────────────────────
+    主体：抽象的「对话 + 生成」标记。
+      · 圆角对话气泡（对话模型）
+      · 右上四角星（生成 / 灵感），与气泡形成主次对比
+    几何：整体约 8..27 横向、8..27 纵向，四周留白 ~8 单位。
+          星形悬在气泡右上角外侧，不压住气泡圆角。
+    配色：WPS 品牌蓝 #2563EB → #3B82F6 短渐变，平涂、无发光无投影。
+    注意：不画底方块 —— Plugin Manager 会自己画。
+  -->
+
+  <defs>
+    <linearGradient id="comateBubble" x1="9" y1="8" x2="25" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 对话气泡：圆角矩形 + 左下尾巴，一条闭合路径保证圆角一致 -->
+  <path
+    fill="url(#comateBubble)"
+    d="M13.6 8h6.4a5.6 5.6 0 0 1 5.6 5.6v7.6a5.6 5.6 0 0 1-5.6 5.6h-5.5l-3.5 2.9a1 1 0 0 1-1.65-.77v-3.3A5.6 5.6 0 0 1 8 20.4v-6.8A5.6 5.6 0 0 1 13.6 8Z"
+  />
+
+  <!-- 气泡内两点：暗示对话内容，提升小尺寸可辨识度 -->
+  <circle cx="14" cy="16.4" r="1.65" fill="#FFFFFF" fill-opacity="0.95"/>
+  <circle cx="19.6" cy="16.4" r="1.65" fill="#FFFFFF" fill-opacity="0.95"/>
+
+  <!-- 四角星：生成能力，右上角挑出气泡轮廓（已内收，平衡视觉重心） -->
+  <path
+    fill="#8AB4FF"
+    d="M24.3 6.5a.48.48 0 0 1 .91 0l.63 1.83a.48.48 0 0 0 .3.3l1.83.63a.48.48 0 0 1 0 .91l-1.83.63a.48.48 0 0 0-.3.3l-.63 1.83a.48.48 0 0 1-.91 0l-.63-1.83a.48.48 0 0 0-.3-.3l-1.83-.63a.48.48 0 0 1 0-.91l1.83-.63a.48.48 0 0 0 .3-.3l.63-1.83Z"
+  />
+</svg>
