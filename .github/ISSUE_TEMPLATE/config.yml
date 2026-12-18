@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 阅读文档
+    url: https://github.com/NLY22/dsh-comate#readme
+    about: 安装、配置、排障都在 README 里，先看一眼
+  - name: 提问与讨论
+    url: https://github.com/NLY22/dsh-comate/discussions
+    about: 用法疑问、想法交流，不适合当 issue 的走这里

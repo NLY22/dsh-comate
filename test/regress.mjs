@@ -1,5 +1,5 @@
 // v0.3.0 回归：故障隔离 + 不泄漏 + 重复 apply 不重名
-import * as m from 'file:///D:/ASUS/DSH/dsh-comate/lib/index.mjs'
+import * as m from '../lib/index.mjs'
 
 function makeScope(opts = {}) {
   const state = { tools: new Map(), sections: new Map(), adapters: 0, effects: [] }

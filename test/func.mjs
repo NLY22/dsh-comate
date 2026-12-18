@@ -1,4 +1,4 @@
-import * as m from 'file:///D:/ASUS/DSH/dsh-comate/lib/index.mjs'
+import * as m from '../lib/index.mjs'
 
 const t0 = Date.now()
 const step = (s) => console.log(`\n[${String(Date.now() - t0).padStart(6)}ms] ===== ${s} =====`)

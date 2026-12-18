@@ -1,0 +1,116 @@
+name: Bug 报告
+description: 插件报错、加载失败、模型不可用
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索现有 issue，确认没有重复。
+
+        ⚠️ **不要粘贴** `wps_sid`、cookie、`companyId`、`userId` 等敏感信息。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象
+      description: 一句话说清发生了什么
+      placeholder: 例如：启用插件后模型列表里没有 WPS Comate 分组
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 在 profile 的 package.json 加入 dsh-comate
+        2. 重启 DSH
+        3. 打开模型选择器
+        4. 看不到 WPS Comate
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+      placeholder: 模型选择器里应该出现 WPS Comate 分组，含 8 个模型
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+      placeholder: Windows 11 / macOS 15 / Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: Node 版本
+      description: 运行 `node -v`
+      placeholder: v24.11.1
+    validations:
+      required: true
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH 版本
+      placeholder: 设置 → 关于
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: dsh-comate 版本
+      description: package.json 里的 version 字段
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: 安装方式
+      options:
+        - link: 本地路径
+        - github:NLY22/dsh-comate
+        - npm
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 加载日志
+      description: '`~/.dsh/comate-load.log` 末尾 20~40 行（记得删敏感信息）'
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: error
+    attributes:
+      label: 报错信息
+      description: 完整错误提示与堆栈
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已删除日志中的 `wps_sid` / cookie / companyId / userId 等敏感信息
+          required: true
+        - label: 已搜索现有 issue，确认没有重复
+          required: true
+        - label: 已使用最新版本
+          required: false
