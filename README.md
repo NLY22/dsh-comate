@@ -17,6 +17,17 @@
 
 ## 快速开始
 
+**一行安装**（推荐）：
+
+```bash
+dsh plugin --profile web add github:NLY22/dsh-comate
+```
+
+装完重启 DSH，**新开会话**即可在模型选择器看到 `WPS Comate` 分组。
+
+<details>
+<summary>手动挂进 profile（开发时用）</summary>
+
 ```bash
 # 1. 确认本机已登录 WPS Comate（装过客户端并登录过即可）
 #    Windows 默认读取：~/.wpscomate/agent/auth/user_auth.json
@@ -35,7 +46,7 @@ mklink /J "%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-comate" "D:\path
 # 3. 重启 DSH
 ```
 
-装好后，新开一个会话就能在模型选择器看到 `WPS Comate`，并直接使用四个工具。
+</details>
 
 > **提示**：每个会话的工具清单在启动时固化。装完插件后请**新开会话**，当前会话看不到新工具。
 
@@ -242,6 +253,10 @@ CodeArts / Qoder / zai / qwen 等路由完全不受影响。
 ## 卸载
 
 ```bash
+# 一行卸载
+dsh plugin --profile web remove dsh-comate
+
+# 或手动（Windows）
 # Windows
 cmd /c rmdir "%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-comate"
 
