@@ -1,6 +1,6 @@
 {
   "name": "dsh-comate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "WPS Comate provider for DeepSeek Harness — chat models plus image/video generation, authenticated by your local WPS login.",
   "keywords": [
     "dsh-plugin",
